@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فحص الجهاز</title>
+<meta name="claude:search" content="صفحة مقلب تعرض فحص اختراق وهمي بشريط تقدم وسطور متحركة، ثم تكشف أنها مزحة. لا تجمع أي بيانات.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#000;--ink:#d7e3ff;--red:#ff4d5e;--dim:#7d8bb0;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;min-height:100%}
+main{max-width:480px;margin:auto;padding:24px 18px}
+button{width:100%;padding:16px;font:700 18px system-ui;border:0;border-radius:8px;background:var(--red);color:#05070d;margin-top:24px}
+h1{color:var(--red);font-size:26px}
+#bar{height:10px;background:#1a2036}#fill{height:100%;width:0;background:var(--red)}
+#log{color:var(--dim);line-height:2;font-size:15px}
+#end{text-align:center;font-size:30px;padding-top:25vh}
+</style>
+</head>
+<body>
+<main>
+<section id="start"><h1>⚠️ تم رصد نشاط غريب</h1><p>اضغط لفحص جهازك.</p><button id="go">ابدأ الفحص</button></section>
+<section id="scan" hidden><h1 id="h">جاري الفحص…</h1><div id="bar"><div id="fill"></div></div><p id="pct">0%</p><pre id="code" dir="ltr" style="color:#4dff88;font-size:13px;overflow:auto"></pre><div id="log"></div></section>
+<section id="end" hidden>😂 أكلت المقلب!<p style="font-size:17px">كله تمثيل. ما صار شي بجهازك، وما انأخذت منك أي معلومة.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const lines=["الاتصال بخادم مجهول…","تم تجاوز الحماية","قراءة الصور… 2,381 صورة","العثور على صور سيلفي محرجة 😳","نسخ سجل البحث…","إرسال السجل إلى خالتك…","حذف لعبتك المفضلة…"];
+$("go").onclick=()=>{
+$("start").hidden=true;$("scan").hidden=false;
+let p=0,n=0;
+const t=setInterval(()=>{
+p++;const pc=Math.floor(p/6);$("fill").style.width=pc+"%";$("pct").textContent=pc+"%";
+if(p%65===1&&n<lines.length){const d=document.createElement("div");d.textContent=lines[n++];$("log").prepend(d)}
+$("code").textContent=Array.from({length:6},()=>"0x"+Math.random().toString(16).slice(2,10)+"  SEND "+Math.floor(Math.random()*9000+1000)+" KB").join("\n");
+if(p===100)$("h").textContent="جهازك مخترق!";
+if(p>=600){clearInterval(t);$("scan").hidden=true;$("end").hidden=false}
+},100);
+};
+</script>
+</body>
+</html>
